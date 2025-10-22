@@ -7,7 +7,10 @@ const char *Display::message_string[] = {
     "ExpressLRS",
     "[  Connected  ]",
     "[  ! Armed !  ]",
-    "[  Mismatch!  ]"
+    "[  Mismatch!  ]",
+    "[   !Error!   ]",
+    "[  !Invalid!  ]",
+    "[  EMULATED!  ]"
 };
 
 const char *Display::main_menu_strings[][2] = {
@@ -20,6 +23,7 @@ const char *Display::main_menu_strings[][2] = {
     {"FAN", "CONTROL"},
     {"BLE", "GAMEPAD"},
     {"BIND", "MODE"},
+    {"BIND", "EMUL"},
     {"WIFI", "ADMIN"},
     {"VTX", "ADMIN"},
 
@@ -36,6 +40,7 @@ const char *Display::main_menu_strings[][2] = {
     {"RX", "WIFI"},
     {"BACKPAC", "WIFI"},
     {"VRX", "WIFI"},
+
 };
 
 #if defined(RADIO_SX128X)

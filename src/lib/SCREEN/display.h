@@ -19,7 +19,8 @@ typedef enum message_index_e {
     MSG_ARMED,
     MSG_MISMATCH,
     MSG_ERROR,
-    MSG_INVALID
+    MSG_INVALID,
+    MSG_EMULATED
 } message_index_t;
 
 typedef enum
@@ -42,6 +43,7 @@ public:
     virtual void displayBLEConfirm() = 0;
     virtual void displayBLEStatus() = 0;
     virtual void displayBindConfirm() = 0;
+    virtual void displayEmulConfirm() = 0;
     virtual void displayBindStatus() = 0;
     virtual void displayWiFiConfirm() = 0;
     virtual void displayWiFiStatus() = 0;

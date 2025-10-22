@@ -79,6 +79,8 @@ static void displayIdleScreen(bool init)
         } else {
             disp_message = MSG_MISMATCH;
         }
+    } else if (connectionState == emulateBinding) {
+        disp_message = MSG_EMULATED;
     } else {
         disp_message = MSG_NONE;
     }
@@ -437,11 +439,31 @@ static void displayBindConfirm(bool init)
     display->displayBindConfirm();
 }
 
+static void displayEmulConfirm(bool init)
+{
+    display->displayEmulConfirm();
+}
+
 static void executeBind(bool init)
 {
     if (init)
     {
         EnterBindingModeSafely();
+        display->displayBindStatus();
+        return;
+    }
+    if (!InBindingMode)
+    {
+        state_machine.popState();
+    }
+}
+
+static void executeEmul(bool init)
+{
+    if (init)
+    {
+        //EnterBindingModeSafely();
+        setConnectionState(emulateBinding);
         display->displayBindStatus();
         return;
     }
@@ -599,11 +621,26 @@ fsm_state_entry_t const bind_menu_fsm[] = {
     {STATE_LAST}
 };
 
+// emul FSM
+fsm_state_event_t const emul_confirm_events[] = {
+    {EVENT_TIMEOUT, ACTION_POPALL},
+    {EVENT_LEFT, ACTION_POP},
+    {EVENT_ENTER, GOTO(STATE_EMULATOR_EXECUTE)}
+};
+fsm_state_event_t const emul_execute_events[] = {{EVENT_TIMEOUT, GOTO(STATE_EMULATOR_EXECUTE)}};
+
+fsm_state_entry_t const emul_menu_fsm[] = {
+    {STATE_EMULATOR_CONFIRM, nullptr, displayEmulConfirm, 20000, emul_confirm_events, ARRAY_SIZE(emul_confirm_events)},
+    {STATE_EMULATOR_EXECUTE, nullptr, executeEmul, 1000, emul_execute_events, ARRAY_SIZE(emul_execute_events)},
+    {STATE_LAST}
+};
+
 // Main menu FSM
 fsm_state_event_t const power_menu_events[] = {MENU_EVENTS(power_menu_fsm)};
 fsm_state_event_t const vtx_menu_events[] = {MENU_EVENTS(vtx_menu_fsm)};
 fsm_state_event_t const ble_menu_events[] = {MENU_EVENTS(ble_menu_fsm)};
 fsm_state_event_t const bind_menu_events[] = {MENU_EVENTS(bind_menu_fsm)};
+fsm_state_event_t const emul_menu_events[] = {MENU_EVENTS(emul_menu_fsm)};
 fsm_state_event_t const wifi_menu_events[] = {MENU_EVENTS(wifi_menu_fsm)};
 
 fsm_state_entry_t const main_menu_fsm[] = {
@@ -616,6 +653,7 @@ fsm_state_entry_t const main_menu_fsm[] = {
     {STATE_SMARTFAN, [](){return OPT_HAS_THERMAL;}, displayMenuScreen, 20000, value_menu_events, ARRAY_SIZE(value_menu_events)},
     {STATE_JOYSTICK, nullptr, displayMenuScreen, 20000, ble_menu_events, ARRAY_SIZE(ble_menu_events)},
     {STATE_BIND, nullptr, displayMenuScreen, 20000, bind_menu_events, ARRAY_SIZE(bind_menu_events)},
+    {STATE_EMULATOR, nullptr, displayMenuScreen, 20000, emul_menu_events, ARRAY_SIZE(emul_menu_events)},
     {STATE_WIFI, nullptr, displayMenuScreen, 20000, wifi_menu_events, ARRAY_SIZE(wifi_menu_events)},
     {STATE_VTX, [](){return !firmwareOptions.is_airport;}, displayMenuScreen, 20000, vtx_menu_events, ARRAY_SIZE(vtx_menu_events)},
     {STATE_LAST}

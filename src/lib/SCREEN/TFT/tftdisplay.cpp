@@ -26,6 +26,7 @@ const uint16_t *main_menu_icons[] = {
     elrs_fan,
     elrs_joystick,
     elrs_bind,
+    elrs_bind,
     elrs_wifimode,
     elrs_vtx,
 
@@ -355,6 +356,19 @@ void TFTDisplay::displayBindConfirm()
                         "PRESS TO", BLACK, WHITE);
     displayFontCenter(SUB_PAGE_WORD_START_X, SCREEN_X, SUB_PAGE_WORD_START_Y2,  SCREEN_NORMAL_FONT_SIZE, SCREEN_NORMAL_FONT,
                         "SEND BIND", BLACK, WHITE);
+    displayFontCenter(SUB_PAGE_WORD_START_X, SCREEN_X, SUB_PAGE_WORD_START_Y3,  SCREEN_NORMAL_FONT_SIZE, SCREEN_NORMAL_FONT,
+                        "REQUEST", BLACK, WHITE);
+}
+
+void TFTDisplay::displayEmulConfirm()
+{
+    gfx->fillScreen(WHITE);
+
+    gfx->draw16bitRGBBitmap(SUB_PAGE_ICON_START_X, SUB_PAGE_ICON_START_Y, elrs_bind, SCREEN_LARGE_ICON_SIZE, SCREEN_LARGE_ICON_SIZE);
+    displayFontCenter(SUB_PAGE_WORD_START_X, SCREEN_X, SUB_PAGE_WORD_START_Y1,  SCREEN_NORMAL_FONT_SIZE, SCREEN_NORMAL_FONT,
+                        "PRESS TO", BLACK, WHITE);
+    displayFontCenter(SUB_PAGE_WORD_START_X, SCREEN_X, SUB_PAGE_WORD_START_Y2,  SCREEN_NORMAL_FONT_SIZE, SCREEN_NORMAL_FONT,
+                        "EMULATOR BIND", BLACK, WHITE);
     displayFontCenter(SUB_PAGE_WORD_START_X, SCREEN_X, SUB_PAGE_WORD_START_Y3,  SCREEN_NORMAL_FONT_SIZE, SCREEN_NORMAL_FONT,
                         "REQUEST", BLACK, WHITE);
 }

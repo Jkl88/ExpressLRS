@@ -289,6 +289,26 @@ void OLEDDisplay::displayBindConfirm()
     u8g2->sendBuffer();
 }
 
+void OLEDDisplay::displayEmulConfirm()
+{
+    // TODO: Put bind image?
+    u8g2->clearBuffer();
+    u8g2->setFont(u8g2_font_t0_17_mr);
+    if (OPT_HAS_OLED_SPI_SMALL)
+    {
+        u8g2->drawStr(0,15, "PRESS TO");
+        u8g2->drawStr(70,15 , "EMULATED");
+        u8g2->drawStr(0,32, "BIND");
+    }
+    else
+    {
+        u8g2->drawStr(0,29, "PRESS TO EMUL");
+        u8g2->drawStr(0,59, "BIND");
+    }
+    u8g2->sendBuffer();
+}
+
+
 void OLEDDisplay::displayBindStatus()
 {
     // TODO: Put bind image?
@@ -506,6 +526,10 @@ static void helperDrawImage(menu_item_t menu)
                 u8g2->drawXBM(x_pos, y_pos, 48, 44, wifi_img64);
                 break;
             case STATE_BIND:
+                u8g2->drawXBM(x_pos, y_pos, 64, 64, bind_img64);
+                break;
+
+            case STATE_EMULATOR:
                 u8g2->drawXBM(x_pos, y_pos, 64, 64, bind_img64);
                 break;
 

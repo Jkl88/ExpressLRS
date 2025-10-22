@@ -958,6 +958,8 @@ static void UpdateConnectDisconnectStatus()
   // Capture the last before now so it will always be <= now
   const uint32_t lastTlmMillis = LastTLMpacketRecvMillis;
   const uint32_t now = millis();
+  if (connectionState == emulateBinding) // пропуск если емулятор бинда
+    return;
   if (lastTlmMillis && ((now - lastTlmMillis) <= msConnectionLostTimeout))
   {
     if (connectionState != connected)

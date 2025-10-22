@@ -14,6 +14,7 @@ public:
     void displayBLEConfirm();
     void displayBLEStatus();
     void displayBindConfirm();
+    void displayEmulConfirm();
     void displayBindStatus();
     void displayWiFiConfirm();
     void displayWiFiStatus();

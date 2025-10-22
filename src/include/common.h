@@ -39,6 +39,7 @@ typedef enum
     tentative,        // RX only
     awaitingModelId,  // TX only
     disconnected,
+    emulateBinding,
     MODE_STATES,
     // States below here are special mode states
     noCrossfire,

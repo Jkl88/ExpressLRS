@@ -457,6 +457,12 @@ static int timeout()
     case noCrossfire:
         blinkyColor.h = 10;
         return flashLED(blinkyColor, 192, 0, LEDSEQ_NO_CROSSFIRE, sizeof(LEDSEQ_NO_CROSSFIRE));
+    case emulateBinding:
+        blinkyColor.h = 172;
+        blinkyColor.s = 112;
+        blinkyColor.v = 207;
+        WS281BsetLED(HsvToRgb(blinkyColor));
+        return DURATION_NEVER;
     default:
         return DURATION_NEVER;
     }
